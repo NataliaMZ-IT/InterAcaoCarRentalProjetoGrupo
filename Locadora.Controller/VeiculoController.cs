@@ -26,7 +26,7 @@ namespace Locadora.Controller
                     command.Parameters.AddWithValue("@Marca", veiculo.Marca);
                     command.Parameters.AddWithValue("@Modelo", veiculo.Modelo);
                     command.Parameters.AddWithValue("@Ano", veiculo.Ano);
-                    command.Parameters.AddWithValue("@StatusVeiculo", veiculo.StatusVeiculo);
+                    command.Parameters.AddWithValue("@StatusVeiculo", veiculo.StatusVeiculo.ToString());
 
                     command.ExecuteNonQuery();
 
@@ -184,6 +184,7 @@ namespace Locadora.Controller
             Veiculo veiculo = BuscarVeiculoPlaca(placa) ??
                 throw new Exception("Veículo não encontrado para atualizar status.");
             SqlConnection connection = new SqlConnection(ConnectionDB.GetConnectionString());
+            connection.Open();
             using (SqlTransaction transaction = connection.BeginTransaction())
             {
                 SqlCommand command = new SqlCommand(Veiculo.UPDATESTATUSVEICULO, connection, transaction);
@@ -203,6 +204,10 @@ namespace Locadora.Controller
                 {
                     transaction.Rollback();
                     throw new Exception("Erro ao atualizar status do veículo: " + ex.Message);
+                }
+                finally
+                {
+                    connection.Close(); 
                 }
             }
         }
