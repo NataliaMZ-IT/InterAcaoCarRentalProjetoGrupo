@@ -78,6 +78,38 @@ namespace Locadora.Controller
             }
         }
 
+        public void AtualizarStatusVeiculo(string statusVeiculo, string placa)
+        {
+            Veiculo veiculo = BuscarVeiculoPlaca(placa) ??
+                throw new Exception("Veículo não encontrado para atualizar status.");
+
+            SqlConnection connection = new SqlConnection(ConnectionDB.GetConnectionString());
+
+            using (SqlTransaction transaction = connection.BeginTransaction())
+            {
+                SqlCommand command = new SqlCommand(Veiculo.UPDATESTATUSVEICULO, connection, transaction);
+                try
+                {
+                    command.Parameters.AddWithValue("@StatusVeiculo", statusVeiculo);
+                    command.Parameters.AddWithValue("@IdVeiculo", veiculo.VeiculoID);
+
+                    command.ExecuteNonQuery();
+
+                    transaction.Commit();
+                }
+                catch (SqlException ex)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Erro ao atualizar status do veículo no banco de dados: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    throw new Exception("Erro ao atualizar status do veículo: " + ex.Message);
+                }
+            }
+        }
+
         public Veiculo BuscarVeiculoPlaca(string placa)
         {
 
@@ -183,7 +215,6 @@ namespace Locadora.Controller
             return veiculo ?? throw new Exception("Veículo não encontrado");
         }
 
-
         public void DeletarVeiculo(int idVeiculo)
         {
             SqlConnection connection = new SqlConnection(ConnectionDB.GetConnectionString());
@@ -269,6 +300,52 @@ namespace Locadora.Controller
                 return veiculos;
             }
 
+        }
+
+        public List<Veiculo> BuscarVeiculosPorCategoria(int categoriaId)
+        {
+            var veiculos = new List<Veiculo>();
+            var categoriaController = new CategoriaController();
+            SqlConnection connection = new SqlConnection(ConnectionDB.GetConnectionString());
+            connection.Open();
+            using (SqlCommand command = new SqlCommand(Veiculo.SELECTVEICULOSBYCATEGORIA, connection))
+            {
+                try
+                {
+                    command.Parameters.AddWithValue("@CategoriaID", categoriaId);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            EStatusVeiculo status = Enum.Parse<EStatusVeiculo>(reader["StatusVeiculo"].ToString());
+                            Veiculo veiculo = new Veiculo(
+                                reader.GetInt32(1),
+                                reader.GetString(2),
+                                reader.GetString(3),
+                                reader.GetString(4),
+                                reader.GetInt32(5),
+                                status
+                            );
+                            veiculo.setVeiculoID(reader.GetInt32(0));
+                            veiculo.setNomeCategoria(categoriaController.BuscarCategoriaPorId(veiculo.CategoriaID).Nome);
+                            veiculos.Add(veiculo);
+                        }
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Erro ao buscar veículos por categoria: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Erro ao buscar veículos por categoria: " + ex.Message);
+                }
+                finally
+                {
+                    connection.Close();
+                }
+            }
+            return veiculos;
         }
 
     }
