@@ -15,6 +15,10 @@ namespace Locadora.Controller.Interfaces
 
         public void AtualizarStatusVeiculo(string statusVeiculo, string placa, SqlConnection connection, SqlTransaction transaction);
 
+        public List<Veiculo> BuscarVeiculosPorCategoria(int categoriaID);
+
+        public void AtualizarStatusVeiculo(string statusVeiculo, string placa);
+
         public void DeletarVeiculo(int idVeiculo);
 
     }

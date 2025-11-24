@@ -120,7 +120,11 @@ namespace Locadora.Controller
                     }
 
                     reader.Close();
+
                     var locacaoController = new LocacaoController();
+                    var clienteController = new ClienteController();
+                    var veiculoController = new VeiculoController();
+
                     foreach (int locacaoID in locacoesIDs)
                     {
                         Locacao locacao = locacaoController.BuscarLocacaoPorID(locacaoID);

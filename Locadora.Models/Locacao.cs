@@ -92,7 +92,7 @@ namespace Locadora.Models
         public void RegistrarDevolucao(DateTime dataDevolucaoReal)
         {
             DataDevolucaoReal = dataDevolucaoReal;
-            Status = EStatusLocacao.Concluida;
+            Status = EStatusLocacao.Finalizada;
 
             if (DataDevolucaoReal > DataDevolucaoPrevista)
             {
