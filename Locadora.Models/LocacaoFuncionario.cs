@@ -22,7 +22,7 @@ namespace Locadora.Models
                                                                               INNER JOIN tblClientes c ON l.ClienteID = c.ClienteID
                                                                               INNER JOIN tblVeiculos v ON l.VeiculoID = v.VeiculoID
                                                                               WHERE f.Email = @Email;";
-
+       
         public readonly static string SELECTFUNCIONARIOPORLOCACAO = @"SELECT f.FuncionarioID, f.Nome, f.Email
                                                             FROM tblLocacaoFuncionarios lf
                                                             INNER JOIN tblFuncionarios f ON lf.FuncionarioID = f.FuncionarioID
