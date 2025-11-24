@@ -10,7 +10,7 @@ namespace Locadora.Models.Enums
     {
         Disponível,
         Alugado,
-        Manutencao,
+        Manutenção,
         Reservado
     }
 }
