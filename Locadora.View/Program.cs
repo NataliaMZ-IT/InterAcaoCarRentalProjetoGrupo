@@ -1,6 +1,6 @@
 ﻿using Locadora.Controller;
-using Locadora.Controller.Interfaces;
 using Locadora.Models;
+using Locadora.Models.Enums;
 
 int opcao;
 do

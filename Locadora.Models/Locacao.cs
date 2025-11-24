@@ -1,9 +1,4 @@
 ﻿using Locadora.Models.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Locadora.Models
 {
@@ -80,8 +75,6 @@ namespace Locadora.Models
             Status = status;
             FuncionariosEnvolvidos = new List<Funcionario>();
         }
-
-        //TODO: Definir os valores de cliente e veiculo como nome e modelo respectivamente
 
         public void setLocacaoId(int idLocacao)
         {

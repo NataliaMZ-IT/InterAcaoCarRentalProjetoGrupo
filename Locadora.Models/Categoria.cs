@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Locadora.Models
+﻿namespace Locadora.Models
 {
     public class Categoria
     {
         public static readonly string INSERTCATEGORIA = @"INSERT INTO dbo.tblCategorias (Nome, Descricao, Diaria)
                                                         VALUES (@Nome, @Descricao, @Diaria)
                                                         SELECT SCOPE_IDENTITY();";
+
         public static readonly string SELECTALLCATEGORIAS = @"SELECT CategoriaId, Nome, Diaria, Descricao FROM dbo.tblCategorias";
 
         public static readonly string BUSCARCATEGORIAPORID = @"SELECT CategoriaId, Nome, Diaria, Descricao
@@ -52,4 +47,3 @@ namespace Locadora.Models
         }
     }
 }
-

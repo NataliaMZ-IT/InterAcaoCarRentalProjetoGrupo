@@ -73,7 +73,6 @@ namespace Locadora.Controller
                                                 reader["Telefone"].ToString() : null
                                                 );
 
-                    //cliente.setClienteID(Convert.ToInt32(reader["ClienteID"]));
 
                     var documento = new Documento(reader["TipoDocumento"].ToString(),
                                                   reader["Numero"].ToString(),
