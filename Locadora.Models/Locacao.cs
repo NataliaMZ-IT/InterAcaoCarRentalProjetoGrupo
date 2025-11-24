@@ -9,9 +9,9 @@ namespace Locadora.Models
 {
     public class Locacao
     {
-       public static readonly string INSERTLOCACAO = @"INSERT INTO tblLocacoes 
-                                                      (ClienteID, VeiculoID, DataLocacao, DataDevolucaoPrevista, ValorDiaria, DiasLocacao, ValorTotal, Status)
-                                                      VALUES (@ClienteID, @VeiculoID, @DataLocacao, @DataDevolucaoPrevista, @ValorDiaria, @DiasLocacao, @ValorTotal, @Status);
+        public static readonly string INSERTLOCACAO = @"INSERT INTO tblLocacoes 
+                                                      (ClienteID, VeiculoID, DataLocacao, DataDevolucaoPrevista, ValorDiaria, ValorTotal, Status)
+                                                      VALUES (@ClienteID, @VeiculoID, @DataLocacao, @DataDevolucaoPrevista, @ValorDiaria, @ValorTotal, @Status);
                                                       SELECT SCOPE_IDENTITY();";
 
         public static readonly string BUSCARLOCACAOPORID = @"SELECT * FROM tblLocacoes WHERE LocacaoID = @LocacaoID";
@@ -29,6 +29,9 @@ namespace Locadora.Models
                                                            SET Status = @Status
                                                            WHERE LocacaoID = @LocacaoID";
 
+        public static readonly string LISTARLOCACOESATIVAS = @"SELECT * FROM tblLocacoes WHERE Status = 'Ativa' ORDER BY DataLocacao DESC";
+        public static readonly string BUSCARLOCACOESPORCLIENTEID = @"SELECT * FROM tblLocacoes WHERE ClienteID = @ClienteID ORDER BY DataLocacao DESC";
+
         public int LocacaoID { get; private set; }
         public int ClienteID { get; private set; }
         public int VeiculoID { get; private set; }
@@ -37,7 +40,7 @@ namespace Locadora.Models
         public DateTime? DataDevolucaoReal { get; private set; }
         public decimal ValorDiaria { get; private set; }
         public decimal? ValorTotal { get; private set; }
-        public int? DiasLocacao { get; private set; } = 0;   
+        public int? DiasLocacao { get; private set; } = 0;
         public decimal? Multa { get; private set; }
         public EStatusLocacao Status { get; private set; }
         public string NomeCliente { get; private set; }
@@ -61,8 +64,8 @@ namespace Locadora.Models
             FuncionariosEnvolvidos = new List<Funcionario>();
         }
 
-        public Locacao(int locacaoID, int clienteID, int veiculoID, DateTime dataLocacao, 
-                       DateTime dataDevolucaoPrevista, DateTime? dataDevolucaoReal, decimal valorDiaria, 
+        public Locacao(int locacaoID, int clienteID, int veiculoID, DateTime dataLocacao,
+                       DateTime dataDevolucaoPrevista, DateTime? dataDevolucaoReal, decimal valorDiaria,
                        decimal valorTotal, decimal multa, EStatusLocacao status)
         {
             LocacaoID = locacaoID;
@@ -103,13 +106,13 @@ namespace Locadora.Models
                 int diasAtraso = (DataDevolucaoReal.Value - DataDevolucaoPrevista).Days;
                 Multa = diasAtraso * MultaDiaria;
                 ValorTotal += Multa;
-                Console.WriteLine($"Devolução com atraso de {diasAtraso} dias. Multa aplicada: {Multa:C}\n"); 
+                Console.WriteLine($"Devolução com atraso de {diasAtraso} dias. Multa aplicada: {Multa:C}\n");
             }
             else
             {
                 Multa = 0;
             }
-        } 
+        }
 
         public override string ToString()
         {
