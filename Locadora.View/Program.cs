@@ -8,12 +8,13 @@ do
     Console.WriteLine("\n---- MENU PRINCIPAL ----");
     Console.WriteLine("Para qual área gostaria de ir?");
     Console.WriteLine("1 - Clientes");
-    Console.WriteLine("2 - Categorias e Veículos");
+    Console.WriteLine("2 - Veículos e Categorias");
     Console.WriteLine("3 - Funcionários");
     Console.WriteLine("4 - Locações");
     Console.WriteLine("0 - Sair");
     Console.Write("Opção: ");
     opcao = int.Parse(Console.ReadLine());
+
     switch (opcao)
     {
         case 1:
@@ -33,6 +34,7 @@ do
 
 void MenuCliente()
 {
+    ClienteController clienteController = new ClienteController();
     int opcaoCliente;
     do
     {
@@ -46,7 +48,7 @@ void MenuCliente()
         Console.WriteLine("0 - Voltar ao menu principal");
         Console.WriteLine("Opção: ");
         opcaoCliente = int.Parse(Console.ReadLine());
-        ClienteController clienteController = new ClienteController();
+
         string email;
         switch (opcaoCliente)
         {
@@ -56,6 +58,7 @@ void MenuCliente()
                 Console.WriteLine("Qual o email do cliente?");
                 email = Console.ReadLine();
                 var cliente = new Cliente(nome, email);
+
                 Console.WriteLine("Qual o tipo do documento do cliente?");
                 string tipoDocumento = Console.ReadLine();
                 Console.WriteLine("Qual o número do documento do cliente?");
@@ -65,6 +68,7 @@ void MenuCliente()
                 Console.WriteLine("Qual a data de validade do documento?");
                 DateOnly dataValidade = DateOnly.Parse(Console.ReadLine());
                 var documento = new Documento(tipoDocumento, numeroDocumento, dataEmissao, dataValidade);
+
                 try
                 {
                     clienteController.AdicionarCliente(cliente, documento);
@@ -75,6 +79,7 @@ void MenuCliente()
                     Console.WriteLine("Erro ao cadastrar cliente: " + ex.Message);
                 }
                 break;
+
             case 2:
                 try
                 {
@@ -91,6 +96,7 @@ void MenuCliente()
                     Console.WriteLine("Erro ao listar clientes: " + ex.Message);
                 }
                 break;
+
             case 3:
                 Console.WriteLine("Qual o email do cliente que deseja buscar?");
                 email = Console.ReadLine();
@@ -104,6 +110,7 @@ void MenuCliente()
                     Console.WriteLine("Erro ao buscar cliente: " + ex.Message);
                 }
                 break;
+
             case 4:
                 Console.WriteLine("Qual o email do cliente que atualizar o telefone?");
                 email = Console.ReadLine();
@@ -119,9 +126,11 @@ void MenuCliente()
                     Console.WriteLine("Erro ao atualizar telefone: " + ex.Message);
                 }
                 break;
+
             case 5:
                 Console.WriteLine("Qual o email do cliente que deseja atualizar o documento?");
                 email = Console.ReadLine();
+
                 Console.WriteLine("Qual o tipo do documento do cliente?");
                 tipoDocumento = Console.ReadLine();
                 Console.WriteLine("Qual o número do documento do cliente?");
@@ -131,10 +140,12 @@ void MenuCliente()
                 Console.WriteLine("Qual a data de validade do documento?");
                 dataValidade = DateOnly.Parse(Console.ReadLine());
                 documento = new Documento(tipoDocumento, numeroDocumento, dataEmissao, dataValidade);
+
                 try
                 {
                     clienteController.AtualizarDocumentoCliente(email, documento);
                     Console.WriteLine("Documento atualizado com sucesso!");
+
                 }
                 catch (Exception ex)
                 {
@@ -144,6 +155,7 @@ void MenuCliente()
             case 6:
                 Console.WriteLine("Qual o email do cliente que deseja deletar?");
                 email = Console.ReadLine();
+
                 try
                 {
                     clienteController.DeletarClientePorEmail(email);
@@ -155,6 +167,7 @@ void MenuCliente()
                 }
                 break;
         }
+
     } while (opcaoCliente != 0);
 }
 
@@ -165,14 +178,13 @@ void MenuVeiculo()
     int opcaoVeiculo;
     do
     {
-        Console.WriteLine("\n---- MENU VEÍCULO ----");
+        Console.WriteLine("\n---- MENU VEÍCULO E CATEGORIA ----");
         Console.WriteLine("1 - Cadastrar Categoria");
-        Console.WriteLine("2 - Listar Categorias com Veículos");
-        Console.WriteLine("3 - Atualizar Categoria");
-        Console.WriteLine("4 - Deletar Categoria");
-        Console.WriteLine("5 - Cadastrar Veículo");
-        Console.WriteLine("6 - Consultar Veículos por Categoria");
-        Console.WriteLine("7 - Atualizar Status do Veículo");
+        Console.WriteLine("2 - Atualizar Categoria");
+        Console.WriteLine("3 - Deletar Categoria");
+        Console.WriteLine("4 - Cadastrar Veículo");
+        Console.WriteLine("5 - Consultar Veículos por Categoria");
+        Console.WriteLine("6 - Atualizar Status do Veículo");
         Console.WriteLine("0 - Voltar ao Menu Principal");
         Console.WriteLine("Opção: ");
         opcaoVeiculo = int.Parse(Console.ReadLine());
@@ -183,8 +195,6 @@ void MenuVeiculo()
             case 1:
                 Console.WriteLine("Qual o nome do categoria?");
                 string nome = Console.ReadLine();
-                Console.WriteLine("Qual é a diária da categoria?");
-                decimal diaria = decimal.Parse(Console.ReadLine());
                 Console.WriteLine("Gostaria de adicionar uma descrição para a categoria?\nAperte 1 para Sim e qualquer outra tecla para Não");
                 int escolha = int.Parse(Console.ReadLine());
                 string descricao = null;
@@ -193,7 +203,7 @@ void MenuVeiculo()
                     Console.WriteLine("Escreve uma breve descrição da categoria.\n");
                     descricao = Console.ReadLine();
                 }
-                var categoria = new Categoria(nome, diaria, descricao);
+                var categoria = new Categoria(nome, descricao);
                 try
                 {
                     categoriaController.AdicionarCategoria(categoria);
@@ -203,28 +213,12 @@ void MenuVeiculo()
                     Console.WriteLine("Erro ao cadastrar categoria: " + ex.Message);
                 }
                 break;
-            case 2:
-                try
-                {
-                    var veiculos = veiculoController.ListarTodosVeiculos();
 
-                    foreach (var veiculoLido in veiculos)
-                    {
-                        Console.WriteLine(veiculoLido);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Erro ao listar veículos: " + ex.Message);
-                }
-                break;
-            case 3:
+            case 2:
                 Console.WriteLine("Qual o id da categoria a ser atualizada?");
                 int categoriaIdAtualizada = int.Parse(Console.ReadLine());
                 Console.WriteLine("Qual o nome do categoria?");
                 string nomeAtualizada = Console.ReadLine();
-                Console.WriteLine("Qual é a diária da categoria?");
-                decimal diariaAtualizada = decimal.Parse(Console.ReadLine());
                 Console.WriteLine("Gostaria de adicionar uma descrição para a categoria?\nAperte 1 para Sim e qualquer outra tecla para Não");
                 int escolha2 = int.Parse(Console.ReadLine());
                 string descricaoAtualizada = null;
@@ -233,18 +227,18 @@ void MenuVeiculo()
                     Console.WriteLine("Escreve uma breve descrição da categoria.\n");
                     descricaoAtualizada = Console.ReadLine();
                 }
-                categoria = new Categoria(nomeAtualizada, diariaAtualizada, descricaoAtualizada);
                 try
                 {
-                    categoriaController.UpdateCategoria(categoria);
+                    categoriaController.UpdateCategoria(categoriaIdAtualizada, nomeAtualizada, descricaoAtualizada);
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("Erro ao atualizar categoria: " + ex.Message);
                 }
                 break;
-            case 4:
-                Console.WriteLine("Qual o id da categoria a ser atualizada?");
+
+            case 3:
+                Console.WriteLine("Qual o id da categoria a ser deletada?");
                 int categoriaIdDeletado = int.Parse(Console.ReadLine());
                 try
                 {
@@ -255,7 +249,8 @@ void MenuVeiculo()
                     Console.WriteLine("Erro ao deletar categoria: " + ex.Message);
                 }
                 break;
-            case 5:
+
+            case 4:
                 Console.WriteLine("Qual o id da categoria do veículo?");
                 int categoriaId = int.Parse(Console.ReadLine());
                 Console.WriteLine("Qual é a placa do veículo?");
@@ -278,7 +273,8 @@ void MenuVeiculo()
                     Console.WriteLine("Erro ao cadastrar veículo: " + ex.Message);
                 }
                 break;
-            case 6:
+
+            case 5:
                 Console.WriteLine("Qual é o id categoria a ser consultada?");
                 int categoriaIdBuscar = int.Parse(Console.ReadLine());
 
@@ -295,14 +291,21 @@ void MenuVeiculo()
                     Console.WriteLine("Erro ao listar veículos por categoria: " + ex.Message);
                 }
                 break;
-            case 7:
+
+            case 6:
                 Console.WriteLine("Qual a placa do veículo a atualizar?");
                 placa = Console.ReadLine();
-                Console.WriteLine("Qual o novo status do veículo?");
+                Console.WriteLine("Quer atualizar para:\n1 - Manutenção\n2 - Reservado");
                 status = Console.ReadLine();
+                if (status == "1")
+                    status = EStatusVeiculo.Manutenção.ToString();
+                else if (status == "2")
+                    status = EStatusVeiculo.Reservado.ToString();
+
                 try
                 {
                     veiculoController.AtualizarStatusVeiculo(status, placa);
+                    Console.WriteLine("Veículo atualizado com sucesso!");
                 }
                 catch (Exception ex)
                 {
@@ -339,6 +342,7 @@ void MenuFuncionario()
                 Console.WriteLine("Qual o salário do funcionário?");
                 decimal salario = decimal.Parse(Console.ReadLine());
                 var funcionario = new Funcionario(nome, cpf, email, salario);
+
                 try
                 {
                     funcionarioController.AdicionarFuncionario(funcionario);
@@ -349,6 +353,7 @@ void MenuFuncionario()
                     Console.WriteLine("Erro ao cadastrar funcionário: " + ex.Message);
                 }
                 break;
+
             case 2:
                 try
                 {
@@ -365,6 +370,7 @@ void MenuFuncionario()
                     Console.WriteLine("Erro ao listar funcionários: " + ex.Message);
                 }
                 break;
+
             case 3:
                 Console.WriteLine("Qual email do funcionário que desja atualizar?");
                 email = Console.ReadLine();
@@ -382,9 +388,11 @@ void MenuFuncionario()
                     Console.WriteLine("Erro ao atualizar funcionário: " + ex.Message);
                 }
                 break;
+
             case 4:
                 Console.WriteLine("Qual email do funcionário que desja deletar?");
                 email = Console.ReadLine();
+
                 try
                 {
                     funcionarioController.DeletarFuncionario(email);
@@ -396,22 +404,23 @@ void MenuFuncionario()
                 }
                 break;
         }
+
     } while (opcaoFuncionario != 0);
 }
 
 void MenuLocacao()
 {
-    LocacaoFuncionarioController locacaoFuncionarioController = new LocacaoFuncionarioController();
     LocacaoController locacaoController = new LocacaoController();
+    LocacaoFuncionarioController locacaoFuncionarioController = new LocacaoFuncionarioController();
     int opcaoLocacao;
     do
     {
         Console.WriteLine("\n---- MENU LOCAÇÃO ----");
         Console.WriteLine("1 - Registrar nova locação");
         Console.WriteLine("2 - Associar funcionário a locação");
-        Console.WriteLine("3 - Consultar locações ativas");
+        Console.WriteLine("3 - Cancelar locação");
         Console.WriteLine("4 - Finalizar locação");
-        Console.WriteLine("5 - Listar locações por cliente");
+        Console.WriteLine("5 - Buscar locações por cliente");
         Console.WriteLine("6 - Listar locações por funcionário");
         Console.WriteLine("7 - Listar funcionários de uma locação");
         Console.WriteLine("8 - Histórico de locações");
@@ -429,7 +438,9 @@ void MenuLocacao()
                 decimal valorDiaria = decimal.Parse(Console.ReadLine());
                 Console.WriteLine("Por quantos dias será a locação?");
                 int diasLocacao = int.Parse(Console.ReadLine());
+
                 var locacao = new Locacao(clienteID, veiculoID, valorDiaria, diasLocacao);
+
                 List<string> emailsFuncionarios = new List<string>();
                 Console.WriteLine("Digite os emails dos funcionários envolvidos (digite 'fim' para encerrar):");
                 while (true)
@@ -448,11 +459,13 @@ void MenuLocacao()
                     Console.WriteLine("Erro ao registrar nova locação: " + ex.Message);
                 }
                 break;
+
             case 2:
                 Console.WriteLine("Qual o id do funcionário que deseja associar?");
                 int funcionarioID = int.Parse(Console.ReadLine());
                 Console.WriteLine("Qual o id da locação que deseja associar?");
                 int locacaoID = int.Parse(Console.ReadLine());
+
                 try
                 {
                     locacaoFuncionarioController.AdicionarLocacaoFuncionario(locacaoID, funcionarioID);
@@ -462,15 +475,54 @@ void MenuLocacao()
                     Console.WriteLine("Erro ao associar funcionário à locação:" + ex);
                 }
                 break;
+
             case 3:
-                //Consultar locações ativas
+                Console.WriteLine("Qual o id da locação que deseja cancelar?");
+                locacaoID = int.Parse(Console.ReadLine());
+                try
+                {
+                    locacaoController.CancelarLocacao(locacaoID);
+                    Console.WriteLine("Locação cancelada com sucesso!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Erro ao cancelar locação: " + ex.Message);
+                }
                 break;
+
             case 4:
-                //Finalizar locação
+                Console.WriteLine("Qual o id da locação que deseja finalizar?");
+                locacaoID = int.Parse(Console.ReadLine());
+                try
+                {
+                    locacaoController.ProcessarDevolucao(locacaoID, DateTime.Now);
+                    Console.WriteLine("Locação finalizada cm sucesso!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Erro ao finalizar locação: " + ex.Message);
+                }
                 break;
+
             case 5:
-                //Listar locações por cliente
+                Console.WriteLine("Qual o id do cliente que deseja buscar as locações?");
+                clienteID = int.Parse(Console.ReadLine());
+                try
+                {
+                    Console.WriteLine("---Lista de Locações por Cliente---");
+                    List<Locacao> locacoes = locacaoController.BuscarLocacoesPorClienteID(clienteID);
+                    foreach (var l in locacoes)
+                    {
+                        Console.WriteLine(l.ToString());
+                        Console.WriteLine("-----------------------\n");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Erro ao listar locações do cliente: " + ex.Message);
+                }
                 break;
+
             case 6:
                 Console.WriteLine("Qual email do funcionário que deseja listar suas locações?");
                 string emailFuncionario = Console.ReadLine();
@@ -496,17 +548,13 @@ void MenuLocacao()
                 {
                     Console.WriteLine("---Lista de Funcionários por Locação---");
                     List<Funcionario> funcionariosPorLocacao = locacaoFuncionarioController.ListarFuncionariosPorLocacao(idLocacao);
-                    foreach (var f in funcionariosPorLocacao)
-                    {
-                        Console.WriteLine(f.ToString());
-                        Console.WriteLine("-----------------------\n");
-                    }
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine("Erro ao listar locações: " + ex.Message);
                 }
                 break;
+
             case 8:
                 try
                 {
