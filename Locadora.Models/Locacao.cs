@@ -37,7 +37,7 @@ namespace Locadora.Models
         public DateTime? DataDevolucaoReal { get; private set; }
         public decimal ValorDiaria { get; private set; }
         public decimal? ValorTotal { get; private set; }
-        public int DiasLocacao { get; private set; }    
+        public int? DiasLocacao { get; private set; } = 0;   
         public decimal? Multa { get; private set; }
         public EStatusLocacao Status { get; private set; }
         public string NomeCliente { get; private set; }
@@ -63,7 +63,7 @@ namespace Locadora.Models
 
         public Locacao(int locacaoID, int clienteID, int veiculoID, DateTime dataLocacao, 
                        DateTime dataDevolucaoPrevista, DateTime? dataDevolucaoReal, decimal valorDiaria, 
-                       decimal valorTotal, int diasLocacao, decimal multa, EStatusLocacao status)
+                       decimal valorTotal, decimal multa, EStatusLocacao status)
         {
             LocacaoID = locacaoID;
             ClienteID = clienteID;
@@ -73,7 +73,6 @@ namespace Locadora.Models
             DataDevolucaoReal = dataDevolucaoReal;
             ValorDiaria = valorDiaria;
             ValorTotal = valorTotal;
-            DiasLocacao = diasLocacao;
             Multa = multa;
             Status = status;
             FuncionariosEnvolvidos = new List<Funcionario>();

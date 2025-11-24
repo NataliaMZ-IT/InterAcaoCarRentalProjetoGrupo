@@ -119,7 +119,6 @@ namespace Locadora.Controller
                             reader["DataDevolucaoReal"] == DBNull.Value ? null : Convert.ToDateTime(reader["DataDevolucaoReal"]),
                             Convert.ToDecimal(reader["ValorDiaria"]),
                             Convert.ToDecimal(reader["ValorTotal"]),
-                            Convert.ToInt32(reader["DiasLocacao"]),
                             Convert.ToDecimal(reader["Multa"]),
                             Enum.Parse<EStatusLocacao>(reader["Status"].ToString())
                         );
@@ -179,7 +178,6 @@ namespace Locadora.Controller
                             reader["DataDevolucaoReal"] == DBNull.Value ? null : Convert.ToDateTime(reader["DataDevolucaoReal"]),
                             Convert.ToDecimal(reader["ValorDiaria"]),
                             Convert.ToDecimal(reader["ValorTotal"]),
-                            Convert.ToInt32(reader["DiasLocacao"]),
                             Convert.ToDecimal(reader["Multa"]),
                             Enum.Parse<EStatusLocacao>(reader["Status"].ToString())
                         );
