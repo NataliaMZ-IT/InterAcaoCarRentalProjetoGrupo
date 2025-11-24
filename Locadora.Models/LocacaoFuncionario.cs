@@ -15,7 +15,7 @@ namespace Locadora.Models
         public readonly static string DELETELOCACAOFUNCIONARIO = @"DELETE FROM tblLocacaoFuncionarios 
                                                               WHERE LocacaoId = @LocacaoId AND FuncionarioId = @FuncionarioId;";
 
-        public readonly static string SELECTLOCACAOPORFUNCIONARIO = @"SELECT  l.LocacaoID, f.Nome, f.Email, l.DataLocacao, l.Status, c.Nome, v.Modelo
+        public readonly static string SELECTLOCACAOPORFUNCIONARIO = @"SELECT  l.LocacaoID, f.Nome, v.Modelo, l.DataLocacao, l.Status
                                                                               FROM tblLocacaoFuncionarios lf
                                                                               INNER JOIN tblFuncionarios f ON lf.FuncionarioID = f.FuncionarioID
                                                                               INNER JOIN tblLocacoes l ON lf.LocacaoID = l.LocacaoID
@@ -23,7 +23,7 @@ namespace Locadora.Models
                                                                               INNER JOIN tblVeiculos v ON l.VeiculoID = v.VeiculoID
                                                                               WHERE f.Email = @Email;";
 
-        public readonly static string SELECTFUNCIONARIOPORLOCACAO = @"SELECT f.FuncionarioID, f.Email
+        public readonly static string SELECTFUNCIONARIOPORLOCACAO = @"SELECT f.FuncionarioID, f.Nome, f.Email
                                                             FROM tblLocacaoFuncionarios lf
                                                             INNER JOIN tblFuncionarios f ON lf.FuncionarioID = f.FuncionarioID
                                                             INNER JOIN tblLocacoes l ON lf.LocacaoID = l.LocacaoID
@@ -38,6 +38,6 @@ namespace Locadora.Models
             FuncionarioId = funcionarioId;
         }
 
-        
+
     }
 }
