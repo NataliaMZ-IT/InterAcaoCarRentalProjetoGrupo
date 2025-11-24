@@ -36,6 +36,9 @@ CREATE TABLE tblCategorias (
     Diaria DECIMAL(10, 2) NOT NULL
 );
 
+ALTER TABLE tblCategorias
+DROP COLUMN Diaria;
+
 -- 4. Tabela tblVeiculos (Relacionamento 1:N com tblCategorias e 1:N com tblLocacoes)
 CREATE TABLE tblVeiculos (
     VeiculoID INT PRIMARY KEY IDENTITY(1,1),
@@ -96,10 +99,10 @@ INSERT INTO tblDocumentos (ClienteID, TipoDocumento, Numero, DataEmissao, DataVa
 (3, 'CPF', '111.222.333-44', '2010-07-01', '2040-07-01');
 
 -- Categorias (1:N)
-INSERT INTO tblCategorias (Nome, Descricao, Diaria) VALUES
-('Compacto', 'Carros pequenos para cidade', 80.00),
-('Sedan', 'Carros médios, conforto', 120.00),
-('SUV', 'Carros grandes, espaço', 180.00);
+INSERT INTO tblCategorias (Nome, Descricao) VALUES
+('Compacto', 'Carros pequenos para cidade'),
+('Sedan', 'Carros médios, conforto'),
+('SUV', 'Carros grandes, espaço');
 
 -- Veículos (1:N com Categorias)
 INSERT INTO tblVeiculos (CategoriaID, Placa, Marca, Modelo, Ano, StatusVeiculo) VALUES
@@ -143,19 +146,18 @@ GO
 -- Stored Procedure para adicionar uma nova categoria de veículo
 CREATE OR ALTER PROCEDURE sp_INSERIRCATEGORIA
     @NomeCategoria VARCHAR(50),
-    @DescricaoCategoria VARCHAR(255) NULL,
-    @DiariaCategoria DECIMAL(10,2)
+    @DescricaoCategoria VARCHAR(255) NULL
 AS
 BEGIN
     SET NOCOUNT ON;
     
     BEGIN TRY
-        INSERT INTO tblCategorias (Nome, Descricao, Diaria) 
-        VALUES (@NomeCategoria, @DescricaoCategoria, @DiariaCategoria);
+        INSERT INTO tblCategorias (Nome, Descricao) 
+        VALUES (@NomeCategoria, @DescricaoCategoria);
         
         PRINT 'Categoria adicionada!'
     END TRY
     BEGIN CATCH 
-        PRINT 'Um erro aconteceu ao adicionar o cliente: ' + ERROR_MESSAGE()
+        PRINT 'Um erro aconteceu ao adicionar a categoria: ' + ERROR_MESSAGE()
     END CATCH
 END   
