@@ -34,7 +34,7 @@ namespace Locadora.Controller
             if (veiculo is null)
                 throw new Exception("Veiculo não encontrado!");
 
-            if (veiculo.StatusVeiculo != EStatusVeiculo.Disponivel)
+            if (veiculo.StatusVeiculo != EStatusVeiculo.Disponível)
                 throw new Exception("Veículo não está disponível para a locação!");
 
             SqlConnection connection = new SqlConnection(ConnectionDB.GetConnectionString());
@@ -296,7 +296,7 @@ namespace Locadora.Controller
 
                     var veiculoController = new VeiculoController();
                     Veiculo veiculo = veiculoController.BuscarVeiculoPorId(locacao.VeiculoID);
-                    veiculoController.AtualizarStatusVeiculo(EStatusVeiculo.Disponivel.ToString(), veiculo.Placa, connection, transaction);
+                    veiculoController.AtualizarStatusVeiculo(EStatusVeiculo.Disponível.ToString(), veiculo.Placa, connection, transaction);
 
                     transaction.Commit();
                     Console.WriteLine($"Processo de devolução realizado com sucesso! Valor Total: {locacao.ValorTotal:C}.\nValor da multa: {locacao.Multa:C}");
